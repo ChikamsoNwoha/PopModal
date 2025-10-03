@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modal with Tailwind & JS</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 flex items-center justify-center h-screen">
+
+  <!-- Open Modal Button -->
+  <button id="openModal" 
+          class="px-6 py-3 bg-purple-600 text-white font-semibold rounded-lg shadow hover:bg-purple-700 transition">
+    Open Modal
+  </button>
+
+  <!-- Overlay + Modal -->
+  <div id="modalOverlay" 
+       class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center">
+    <!-- Modal -->
+    <div class="bg-white rounded-2xl shadow-lg p-6 w-80 transform scale-95 opacity-0 transition duration-300" id="modalBox">
+      <!-- Close Button -->
+      <button id="closeModal" class="absolute top-3 right-3 text-gray-500 hover:text-gray-700 text-xl">&times;</button>
+      
+      <h2 class="text-xl font-bold mb-4 text-purple-600">Hello 👋</h2>
+      <p class="text-gray-600 mb-6">
+        This is a Tailwind CSS + JS modal popup system.  
+        You can close it by clicking the X, the button, or the background.
+      </p>
+
+      <button id="closeModalBtn" 
+              class="w-full py-2 bg-purple-600 text-white rounded-lg hover:bg-purple-700 transition">
+        Close Modal
+      </button>
+    </div>
+  </div>
+
+  <script>
+    const openBtn = document.getElementById("openModal");
+    const closeBtn = document.getElementById("closeModal");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+    const overlay = document.getElementById("modalOverlay");
+    const modalBox = document.getElementById("modalBox");
+
+    // Open modal
+    openBtn.addEventListener("click", () => {
+      overlay.classList.remove("hidden");
+      setTimeout(() => {
+        modalBox.classList.remove("scale-95", "opacity-0");
+        modalBox.classList.add("scale-100", "opacity-100");
+      }, 10);
+    });
+
+    // Close modal function
+    function closeModal() {
+      modalBox.classList.remove("scale-100", "opacity-100");
+      modalBox.classList.add("scale-95", "opacity-0");
+      setTimeout(() => {
+        overlay.classList.add("hidden");
+      }, 200);
+    }
+
+    // Close events
+    closeBtn.addEventListener("click", closeModal);
+    closeModalBtn.addEventListener("click", closeModal);
+    overlay.addEventListener("click", (e) => {
+      if (e.target === overlay) closeModal();
+    });
+  </script>
+</body>
+</html>
